@@ -208,10 +208,20 @@ def evaluate_pair(
     )
 
 
+def check_candidate_limit(count: int, maximum: int) -> None:
+    """Reject oversized result sets; never return a truncated result."""
+    if count > maximum:
+        raise ValueError(
+            f"Candidate limit exceeded ({maximum}); increase --max-candidates explicitly."
+        )
+
+
 def exhaustive_matches(
     left: Dataset,
     right: Dataset | None = None,
     policy: MatchingPolicy | None = None,
+    *,
+    max_candidates: int | None = None,
 ) -> tuple[CandidateMatch, ...]:
     """Reference algorithm evaluating every eligible pair."""
     active_policy = policy if policy is not None else MatchingPolicy()
@@ -233,5 +243,7 @@ def exhaustive_matches(
 
             if result is not None:
                 results.append(result)
+                if max_candidates is not None:
+                    check_candidate_limit(len(results), max_candidates)
 
     return tuple(sorted(results, key=lambda match: match.pair.sort_key()))

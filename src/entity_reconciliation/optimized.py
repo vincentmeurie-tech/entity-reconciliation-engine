@@ -10,6 +10,7 @@ from entity_reconciliation.matching import (
     CandidateMatch,
     MatchingPolicy,
     PreparedRecord,
+    check_candidate_limit,
     evaluate_pair,
     prepare_scope,
 )
@@ -122,6 +123,8 @@ def optimized_matches(
     left: Dataset,
     right: Dataset | None = None,
     policy: MatchingPolicy | None = None,
+    *,
+    max_candidates: int | None = None,
 ) -> OptimizedResult:
     """Select conservative candidates and retain complete pairwise evidence."""
     active_policy = policy if policy is not None else MatchingPolicy()
@@ -134,7 +137,7 @@ def optimized_matches(
         len(source) * (len(source) - 1) // 2 if intra_dataset else len(source) * len(search)
     )
 
-    exact = exact_pairs_from_prepared(source, target, active_policy)
+    exact = exact_pairs_from_prepared(source, target, active_policy, max_candidates=max_candidates)
 
     by_id = {record.record_id: record for record in (*source, *(target or ()))}
 
@@ -158,6 +161,8 @@ def optimized_matches(
             return False
 
         results.append(result)
+        if max_candidates is not None:
+            check_candidate_limit(len(results), max_candidates)
         return True
 
     for pair in exact:

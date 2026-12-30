@@ -70,6 +70,32 @@ depends on the data distribution.
 An exit status of zero means that the job executed successfully. It does
 not mean that the audited dataset is free of anomalies.
 
+## Operational safeguards and provenance
+
+Matching jobs refuse scopes above 50,000,000 possible pairs by default,
+regardless of matching strategy. A separate limit of 100,000 retained
+candidates applies during candidate construction, including exact seed
+pairs produced by the optimized strategy. These are conservative operational
+limits, not memory or runtime guarantees. Replication audits do not use
+pairwise matching and are not subject to these two limits.
+
+To authorize a larger scope explicitly, set `--max-pairs` and/or
+`--max-candidates` on the run command. Values must be positive integers.
+A limit breach fails the job without writing a report; no candidates are
+silently dropped. Inspect the dataset and available resources before
+increasing either threshold.
+
+CLI-generated JSON reports include an additive `provenance` object in
+schema version 1. It records SHA256 digests of the job configuration and
+input files, the installed engine and dependency versions, the input
+format, column mapping, configured worksheet (null means automatic
+single-sheet selection), CSV settings where applicable, and matching
+limits. Files are hashed before and after the analysis; a detected
+change aborts the report. Keep inputs stable while executing the job.
+This check is not a filesystem snapshot or cryptographic authentication,
+and it cannot detect a change that is reverted before the second hash.
+Absolute local file paths are not included in the provenance object.
+
 ## Input requirements
 
 CSV and XLSX inputs are supported. Column names and worksheet selection
@@ -116,7 +142,10 @@ using a local wheelhouse, without a package index during installation.
 The installed demonstration is compared against the development
 demonstration by JSON semantics, CSV cell content and XLSX cell
 content and type. XLSX archive bytes are not asserted to be identical
-between independent executions.
+between independent executions. The historical pre-provenance comparison
+used business content; subsequent comparisons must verify each input hash
+against its own generated file, rather than expecting independently
+created XLSX archives to have the same digest.
 
 ## Limitations and confidentiality
 

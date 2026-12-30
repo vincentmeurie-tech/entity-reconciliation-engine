@@ -7,6 +7,7 @@ from entity_reconciliation.matching import (
     MatchingPolicy,
     PreparedRecord,
     RecordPair,
+    check_candidate_limit,
     prepare_scope,
 )
 from entity_reconciliation.models import Dataset
@@ -52,18 +53,22 @@ def exact_candidate_pairs(
     left: Dataset,
     right: Dataset | None = None,
     policy: MatchingPolicy | None = None,
+    *,
+    max_candidates: int | None = None,
 ) -> tuple[RecordPair, ...]:
     """Select pairs sharing an eligible exact matching attribute."""
     active_policy = policy if policy is not None else MatchingPolicy()
     source, target = prepare_scope(left, right, active_policy)
 
-    return exact_pairs_from_prepared(source, target, active_policy)
+    return exact_pairs_from_prepared(source, target, active_policy, max_candidates=max_candidates)
 
 
 def exact_pairs_from_prepared(
     source: tuple[PreparedRecord, ...],
     target: tuple[PreparedRecord, ...] | None,
     active_policy: MatchingPolicy,
+    *,
+    max_candidates: int | None = None,
 ) -> tuple[RecordPair, ...]:
     """Reuse exact indexing over an already validated and normalized scope."""
     search = source if target is None else target
@@ -81,5 +86,7 @@ def exact_pairs_from_prepared(
             for second in index.get(key, []):
                 if first.record_id != second.record_id:
                     candidates.add(RecordPair.of(first.record_id, second.record_id))
+                    if max_candidates is not None:
+                        check_candidate_limit(len(candidates), max_candidates)
 
     return tuple(sorted(candidates, key=RecordPair.sort_key))

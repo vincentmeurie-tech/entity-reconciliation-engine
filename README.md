@@ -50,6 +50,11 @@ Export the existing report without recalculating the analysis:
 
 Run the commands with --help for the available options.
 
+Matching jobs apply configurable scope and candidate limits. Use
+`--max-pairs` and `--max-candidates` to authorize larger jobs explicitly.
+CLI reports record input and configuration SHA256 digests and engine
+version; see the operational documentation for the guarantees and limits.
+
 ## Test with your own Business Central export
 
 Save an authorized vendor list export as `data/raw/vendors.xlsx` and

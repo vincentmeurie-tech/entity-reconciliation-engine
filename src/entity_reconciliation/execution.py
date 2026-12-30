@@ -28,6 +28,9 @@ from entity_reconciliation.replication import (
     audit_replication,
 )
 
+DEFAULT_MAX_PAIRS = 50_000_000
+DEFAULT_MAX_CANDIDATES = 100_000
+
 
 @dataclass(frozen=True, slots=True)
 class MatchingExecution:
@@ -58,9 +61,11 @@ def _exact_matches(
     source: Dataset,
     target: Dataset | None,
     policy: MatchingPolicy,
+    *,
+    max_candidates: int,
 ) -> tuple[CandidateMatch, ...]:
     left, right = prepare_scope(source, target, policy)
-    pairs = exact_pairs_from_prepared(left, right, policy)
+    pairs = exact_pairs_from_prepared(left, right, policy, max_candidates=max_candidates)
 
     indexed = {record.record_id: record for record in (*left, *(right or ()))}
 
@@ -81,8 +86,16 @@ def _exact_matches(
     return tuple(sorted(matches, key=lambda item: item.pair.sort_key()))
 
 
-def execute(config: JobConfig) -> ExecutionResult:
-    """Load input datasets and delegate to the selected algorithm."""
+def execute(
+    config: JobConfig,
+    *,
+    max_pairs: int = DEFAULT_MAX_PAIRS,
+    max_candidates: int = DEFAULT_MAX_CANDIDATES,
+) -> ExecutionResult:
+    """Load data and execute a bounded operational job."""
+    if max_pairs < 1 or max_candidates < 1:
+        raise ValueError("Operational matching limits must be positive.")
+
     source = config.source.load()
 
     target = config.target.load() if config.target is not None else None
@@ -118,10 +131,16 @@ def execute(config: JobConfig) -> ExecutionResult:
 
     possible_pairs = size * (size - 1) // 2 if right is None else size * len(right.records)
 
+    if possible_pairs > max_pairs:
+        raise ValueError(
+            f"Possible pair limit exceeded ({possible_pairs} > {max_pairs}); "
+            "increase --max-pairs explicitly."
+        )
+
     stats: OptimizationStats | None = None
 
     if config.strategy is MatchingStrategy.EXACT:
-        matches = _exact_matches(left, right, config.matching)
+        matches = _exact_matches(left, right, config.matching, max_candidates=max_candidates)
         evaluated_pairs = len(matches)
 
     elif config.strategy is MatchingStrategy.OPTIMIZED:
@@ -129,6 +148,7 @@ def execute(config: JobConfig) -> ExecutionResult:
             left,
             right,
             config.matching,
+            max_candidates=max_candidates,
         )
 
         matches = optimized.matches
@@ -140,6 +160,7 @@ def execute(config: JobConfig) -> ExecutionResult:
             left,
             right,
             config.matching,
+            max_candidates=max_candidates,
         )
 
         evaluated_pairs = possible_pairs
