@@ -1,0 +1,281 @@
+{
+  "python_version": "3.13.17",
+  "platform": "Windows",
+  "repetitions": 3,
+  "sizes": [
+    150,
+    1000,
+    5000,
+    10000
+  ],
+  "seeds": [
+    137,
+    509
+  ],
+  "measurements": [
+    {
+      "profile": "standard",
+      "seed": 137,
+      "entities": 150,
+      "source_records": 174,
+      "target_records": 179,
+      "expected_mappings": 150,
+      "comparable_mappings": 134,
+      "raw_consistent": 90,
+      "normalized_consistent": 90,
+      "issues": {
+        "ambiguous_reference": 7,
+        "ambiguous_replica": 3,
+        "field_mismatch": 44,
+        "missing_replica": 8
+      },
+      "unplanned_reference": 17,
+      "unclassified_replica": 34,
+      "times_ms": [
+        1.6035,
+        1.6089,
+        1.564
+      ],
+      "median_ms": 1.6035,
+      "peak_python_bytes": 102120,
+      "truth_verified": true
+    },
+    {
+      "profile": "standard",
+      "seed": 509,
+      "entities": 150,
+      "source_records": 166,
+      "target_records": 171,
+      "expected_mappings": 150,
+      "comparable_mappings": 134,
+      "raw_consistent": 77,
+      "normalized_consistent": 77,
+      "issues": {
+        "ambiguous_reference": 2,
+        "ambiguous_replica": 2,
+        "field_mismatch": 57,
+        "missing_replica": 12
+      },
+      "unplanned_reference": 14,
+      "unclassified_replica": 31,
+      "times_ms": [
+        1.7662,
+        1.7887,
+        1.7905
+      ],
+      "median_ms": 1.7887,
+      "peak_python_bytes": 100368,
+      "truth_verified": true
+    },
+    {
+      "profile": "standard",
+      "seed": 137,
+      "entities": 1000,
+      "source_records": 1138,
+      "target_records": 1203,
+      "expected_mappings": 1000,
+      "comparable_mappings": 881,
+      "raw_consistent": 558,
+      "normalized_consistent": 558,
+      "issues": {
+        "ambiguous_reference": 31,
+        "ambiguous_replica": 38,
+        "field_mismatch": 323,
+        "missing_replica": 51
+      },
+      "unplanned_reference": 107,
+      "unclassified_replica": 216,
+      "times_ms": [
+        11.3619,
+        11.2075,
+        10.998
+      ],
+      "median_ms": 11.2075,
+      "peak_python_bytes": 618280,
+      "truth_verified": true
+    },
+    {
+      "profile": "standard",
+      "seed": 509,
+      "entities": 1000,
+      "source_records": 1146,
+      "target_records": 1201,
+      "expected_mappings": 1000,
+      "comparable_mappings": 892,
+      "raw_consistent": 556,
+      "normalized_consistent": 556,
+      "issues": {
+        "ambiguous_reference": 38,
+        "ambiguous_replica": 30,
+        "field_mismatch": 336,
+        "missing_replica": 41
+      },
+      "unplanned_reference": 108,
+      "unclassified_replica": 212,
+      "times_ms": [
+        11.1132,
+        11.007,
+        11.3629
+      ],
+      "median_ms": 11.1132,
+      "peak_python_bytes": 620928,
+      "truth_verified": true
+    },
+    {
+      "profile": "standard",
+      "seed": 137,
+      "entities": 5000,
+      "source_records": 5744,
+      "target_records": 6040,
+      "expected_mappings": 5000,
+      "comparable_mappings": 4409,
+      "raw_consistent": 2667,
+      "normalized_consistent": 2667,
+      "issues": {
+        "ambiguous_reference": 186,
+        "ambiguous_replica": 186,
+        "field_mismatch": 1742,
+        "missing_replica": 237
+      },
+      "unplanned_reference": 558,
+      "unclassified_replica": 1091,
+      "times_ms": [
+        66.1221,
+        62.5167,
+        62.1346
+      ],
+      "median_ms": 62.5167,
+      "peak_python_bytes": 3816336,
+      "truth_verified": true
+    },
+    {
+      "profile": "standard",
+      "seed": 509,
+      "entities": 5000,
+      "source_records": 5771,
+      "target_records": 6050,
+      "expected_mappings": 5000,
+      "comparable_mappings": 4347,
+      "raw_consistent": 2669,
+      "normalized_consistent": 2669,
+      "issues": {
+        "ambiguous_reference": 200,
+        "ambiguous_replica": 192,
+        "field_mismatch": 1678,
+        "missing_replica": 276
+      },
+      "unplanned_reference": 571,
+      "unclassified_replica": 1134,
+      "times_ms": [
+        59.5197,
+        62.4683,
+        62.4023
+      ],
+      "median_ms": 62.4023,
+      "peak_python_bytes": 3809408,
+      "truth_verified": true
+    },
+    {
+      "profile": "standard",
+      "seed": 137,
+      "entities": 10000,
+      "source_records": 11503,
+      "target_records": 12022,
+      "expected_mappings": 10000,
+      "comparable_mappings": 8790,
+      "raw_consistent": 5324,
+      "normalized_consistent": 5324,
+      "issues": {
+        "ambiguous_reference": 408,
+        "ambiguous_replica": 327,
+        "field_mismatch": 3466,
+        "missing_replica": 516
+      },
+      "unplanned_reference": 1095,
+      "unclassified_replica": 2211,
+      "times_ms": [
+        126.8563,
+        127.8782,
+        128.508
+      ],
+      "median_ms": 127.8782,
+      "peak_python_bytes": 6463856,
+      "truth_verified": true
+    },
+    {
+      "profile": "standard",
+      "seed": 509,
+      "entities": 10000,
+      "source_records": 11549,
+      "target_records": 12101,
+      "expected_mappings": 10000,
+      "comparable_mappings": 8816,
+      "raw_consistent": 5412,
+      "normalized_consistent": 5412,
+      "issues": {
+        "ambiguous_reference": 377,
+        "ambiguous_replica": 361,
+        "field_mismatch": 3404,
+        "missing_replica": 482
+      },
+      "unplanned_reference": 1172,
+      "unclassified_replica": 2222,
+      "times_ms": [
+        133.9047,
+        129.6581,
+        126.8278
+      ],
+      "median_ms": 129.6581,
+      "peak_python_bytes": 6466216,
+      "truth_verified": true
+    },
+    {
+      "profile": "clean_customer",
+      "seed": 137,
+      "entities": 1000,
+      "source_records": 1000,
+      "target_records": 1005,
+      "expected_mappings": 1000,
+      "comparable_mappings": 1000,
+      "raw_consistent": 1000,
+      "normalized_consistent": 1000,
+      "issues": {},
+      "unplanned_reference": 0,
+      "unclassified_replica": 5,
+      "times_ms": [
+        6.8167,
+        6.9478,
+        6.9371
+      ],
+      "median_ms": 6.9371,
+      "peak_python_bytes": 536376,
+      "truth_verified": true
+    },
+    {
+      "profile": "ambiguity_stress",
+      "seed": 137,
+      "entities": 1000,
+      "source_records": 2000,
+      "target_records": 1628,
+      "expected_mappings": 1000,
+      "comparable_mappings": 0,
+      "raw_consistent": 0,
+      "normalized_consistent": 0,
+      "issues": {
+        "ambiguous_reference": 1000,
+        "ambiguous_replica": 809,
+        "missing_replica": 191
+      },
+      "unplanned_reference": 0,
+      "unclassified_replica": 10,
+      "times_ms": [
+        6.1052,
+        6.2494,
+        6.5597
+      ],
+      "median_ms": 6.2494,
+      "peak_python_bytes": 524952,
+      "truth_verified": true
+    }
+  ]
+}
