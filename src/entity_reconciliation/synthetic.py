@@ -122,6 +122,7 @@ class SyntheticBatch:
     replicas: tuple[Dataset, ...]
     truth: tuple[RecordTruth, ...]
     replication_truth: tuple[ReplicationTruth, ...]
+    replication_keys: tuple[str, ...]
 
 
 @dataclass(frozen=True, slots=True)
@@ -292,11 +293,15 @@ def generate(
 
     reference = _DatasetBuilder(config.reference_id, config.kind)
     canonical_records: list[tuple[_LatentEntity, EntityRecord]] = []
+    replication_keys: list[str] = []
 
     for entity in entities[: config.entity_count]:
+        code = next_code()
+        replication_keys.append(code)
+
         record = reference.add(
             entity,
-            next_code(),
+            code,
             entity.name,
             entity.tax_id,
             ("reference",),
@@ -383,4 +388,5 @@ def generate(
         replicas=tuple(replicas),
         truth=tuple(truth),
         replication_truth=tuple(replication_truth),
+        replication_keys=tuple(replication_keys),
     )
