@@ -4,10 +4,12 @@ import csv
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
+from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
 from openpyxl import load_workbook
 from openpyxl.utils.exceptions import InvalidFileException
+from openpyxl.worksheet._read_only import ReadOnlyWorksheet
 
 from entity_reconciliation.models import (
     Dataset,
@@ -285,6 +287,9 @@ def read_xlsx(
             keep_links=False,
         )
 
+    except ParseError as exc:
+        raise DatasetImportError("Malformed XLSX XML.") from exc
+
     except (OSError, BadZipFile, InvalidFileException) as exc:
         raise DatasetImportError("Unable to open XLSX input.") from exc
 
@@ -305,6 +310,11 @@ def read_xlsx(
 
             worksheet = selected[0]
 
+        # Read-only worksheets may trust stale declared dimensions. Scan the
+        # actual rows and columns instead of silently omitting populated cells.
+        assert isinstance(worksheet, ReadOnlyWorksheet)
+        worksheet.reset_dimensions()
+
         def rows() -> Iterator[Sequence[object]]:
             for cells in worksheet.iter_rows(values_only=False):
                 values: list[object] = []
@@ -324,6 +334,9 @@ def read_xlsx(
             mapping,
             spreadsheet=True,
         )
+
+    except ParseError as exc:
+        raise DatasetImportError("Malformed XLSX XML.") from exc
 
     finally:
         workbook.close()

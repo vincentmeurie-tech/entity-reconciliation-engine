@@ -50,6 +50,44 @@ Export the existing report without recalculating the analysis:
 
 Run the commands with --help for the available options.
 
+## Test with your own Business Central export
+
+Save an authorized vendor list export as `data/raw/vendors.xlsx` and
+create `data/raw/bc-vendors.toml` with the following content:
+
+```toml
+operation = "deduplicate"
+
+[source]
+id = "bc-vendors"
+kind = "vendor"
+path = "vendors.xlsx"
+format = "xlsx"
+
+[matching]
+strategy = "optimized"
+```
+
+Run the audit from the repository root and export it for review:
+
+```sh
+entity-reconcile run --config data/raw/bc-vendors.toml --output data/output/bc-vendors.json
+entity-reconcile-export --report data/output/bc-vendors.json --output data/output/bc-vendors.xlsx
+```
+
+The default column labels are `No.`, `Name` and `VAT Registration No.`.
+For localized or customized exports, map the actual headers under
+`[source.columns]` using `business_code`, `name` and `tax_identifier`.
+Set `sheet` under `[source]` if the workbook contains multiple sheets.
+Identifiers must be stored as text, not formatted numbers or formulas.
+For customer exports, select `kind = "customer"`. CSV input is also supported.
+
+The files are processed locally without modifying the source or connecting
+to Business Central. Both `data/raw/` and `data/output/` are excluded from Git
+by default. Use only data you are authorized to process and protect the
+reports as you would the original exports. The output files must not
+already exist.
+
 ## Architecture
 
 The engine has independent components for:

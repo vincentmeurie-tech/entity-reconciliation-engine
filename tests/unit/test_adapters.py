@@ -1,4 +1,5 @@
 from pathlib import Path
+from zipfile import ZipFile
 
 import pytest
 from openpyxl import Workbook
@@ -200,3 +201,63 @@ def test_xlsx_requires_unambiguous_sheet(tmp_path: Path) -> None:
 def test_duplicate_column_mapping_rejected() -> None:
     with pytest.raises(ValueError):
         ColumnMapping(business_code="No.", name="No.")
+
+
+def rewrite_sheet_xml(path: Path, old: bytes, new: bytes) -> None:
+    rewritten = path.with_suffix(".rewritten.xlsx")
+    with ZipFile(path) as original, ZipFile(rewritten, "w") as output:
+        for entry in original.infolist():
+            data = original.read(entry)
+            if entry.filename == "xl/worksheets/sheet1.xml":
+                assert old in data
+                data = data.replace(old, new, 1)
+            output.writestr(entry, data)
+    rewritten.replace(path)
+
+
+@pytest.mark.parametrize("dimension", [b"A1:C2", b"A1:A1", b"A1:B4", b"A1:E10"])
+def test_xlsx_incorrect_dimensions_do_not_lose_records(tmp_path: Path, dimension: bytes) -> None:
+    path = tmp_path / "vendors.xlsx"
+    workbook_with_rows(
+        path,
+        [
+            ["No.", "Name", "VAT Registration No."],
+            ["0001", "Alpha", "001"],
+            [None, None, None],
+            ["0002", "Beta", "002"],
+        ],
+    )
+    expected = read_xlsx(path, DATASET_ID, KIND)
+    rewrite_sheet_xml(path, b"A1:C4", dimension)
+    assert read_xlsx(path, DATASET_ID, KIND) == expected
+    assert expected.rows_read == 3
+    assert expected.blank_rows == 1
+    assert len(expected.dataset.records) == 2
+
+
+def test_xlsx_understated_width_does_not_hide_unmapped_values(tmp_path: Path) -> None:
+    path = tmp_path / "vendors.xlsx"
+    workbook_with_rows(
+        path,
+        [
+            ["No.", "Name", "VAT Registration No."],
+            ["0001", "Alpha", "001", "Unexpected"],
+        ],
+    )
+    rewrite_sheet_xml(path, b"A1:D2", b"A1:C2")
+    with pytest.raises(DatasetImportError, match="beyond the header width"):
+        read_xlsx(path, DATASET_ID, KIND)
+
+
+def test_xlsx_malformed_sheet_xml_is_import_error(tmp_path: Path) -> None:
+    path = tmp_path / "vendors.xlsx"
+    workbook_with_rows(
+        path,
+        [
+            ["No.", "Name", "VAT Registration No."],
+            ["0001", "Alpha", "001"],
+        ],
+    )
+    rewrite_sheet_xml(path, b"</sheetData>", b"</BROKEN>")
+    with pytest.raises(DatasetImportError, match="Malformed XLSX XML"):
+        read_xlsx(path, DATASET_ID, KIND)
