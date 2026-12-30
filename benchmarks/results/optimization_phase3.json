@@ -1,0 +1,845 @@
+{
+  "metadata": {
+    "python": "3.13.17",
+    "platform": "Windows",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 165 Stepping 2, GenuineIntel",
+    "logical_cpu_count": 12,
+    "rapidfuzz": "3.14.7",
+    "threshold": 85.0,
+    "warmup_runs_per_strategy": 1,
+    "timing_repetitions": 3,
+    "timing_summary": "median",
+    "max_pairs": 2000000,
+    "memory_max_pairs": 350000,
+    "memory_method": "tracemalloc peak Python allocations",
+    "configurations": [
+      {
+        "profile": "standard",
+        "config": {
+          "seed": 137,
+          "entity_count": 150,
+          "reference_id": {
+            "value": "reference"
+          },
+          "replica_ids": [
+            {
+              "value": "replica"
+            }
+          ],
+          "kind": "vendor",
+          "local_entities_per_replica": 15,
+          "code_prefix": "SYN-",
+          "code_width": 6,
+          "rates": {
+            "duplicate": 0.15,
+            "duplicate_key": 0.25,
+            "name_variant": 0.2,
+            "typo": 0.1,
+            "missing_tax": 0.1,
+            "conflicting_tax": 0.05,
+            "missing_replica": 0.05,
+            "homonym": 0.05
+          }
+        }
+      },
+      {
+        "profile": "standard",
+        "config": {
+          "seed": 509,
+          "entity_count": 150,
+          "reference_id": {
+            "value": "reference"
+          },
+          "replica_ids": [
+            {
+              "value": "replica"
+            }
+          ],
+          "kind": "vendor",
+          "local_entities_per_replica": 15,
+          "code_prefix": "SYN-",
+          "code_width": 6,
+          "rates": {
+            "duplicate": 0.15,
+            "duplicate_key": 0.25,
+            "name_variant": 0.2,
+            "typo": 0.1,
+            "missing_tax": 0.1,
+            "conflicting_tax": 0.05,
+            "missing_replica": 0.05,
+            "homonym": 0.05
+          }
+        }
+      },
+      {
+        "profile": "standard",
+        "config": {
+          "seed": 137,
+          "entity_count": 500,
+          "reference_id": {
+            "value": "reference"
+          },
+          "replica_ids": [
+            {
+              "value": "replica"
+            }
+          ],
+          "kind": "vendor",
+          "local_entities_per_replica": 50,
+          "code_prefix": "SYN-",
+          "code_width": 6,
+          "rates": {
+            "duplicate": 0.15,
+            "duplicate_key": 0.25,
+            "name_variant": 0.2,
+            "typo": 0.1,
+            "missing_tax": 0.1,
+            "conflicting_tax": 0.05,
+            "missing_replica": 0.05,
+            "homonym": 0.05
+          }
+        }
+      },
+      {
+        "profile": "standard",
+        "config": {
+          "seed": 509,
+          "entity_count": 500,
+          "reference_id": {
+            "value": "reference"
+          },
+          "replica_ids": [
+            {
+              "value": "replica"
+            }
+          ],
+          "kind": "vendor",
+          "local_entities_per_replica": 50,
+          "code_prefix": "SYN-",
+          "code_width": 6,
+          "rates": {
+            "duplicate": 0.15,
+            "duplicate_key": 0.25,
+            "name_variant": 0.2,
+            "typo": 0.1,
+            "missing_tax": 0.1,
+            "conflicting_tax": 0.05,
+            "missing_replica": 0.05,
+            "homonym": 0.05
+          }
+        }
+      },
+      {
+        "profile": "standard",
+        "config": {
+          "seed": 137,
+          "entity_count": 1000,
+          "reference_id": {
+            "value": "reference"
+          },
+          "replica_ids": [
+            {
+              "value": "replica"
+            }
+          ],
+          "kind": "vendor",
+          "local_entities_per_replica": 100,
+          "code_prefix": "SYN-",
+          "code_width": 6,
+          "rates": {
+            "duplicate": 0.15,
+            "duplicate_key": 0.25,
+            "name_variant": 0.2,
+            "typo": 0.1,
+            "missing_tax": 0.1,
+            "conflicting_tax": 0.05,
+            "missing_replica": 0.05,
+            "homonym": 0.05
+          }
+        }
+      },
+      {
+        "profile": "standard",
+        "config": {
+          "seed": 509,
+          "entity_count": 1000,
+          "reference_id": {
+            "value": "reference"
+          },
+          "replica_ids": [
+            {
+              "value": "replica"
+            }
+          ],
+          "kind": "vendor",
+          "local_entities_per_replica": 100,
+          "code_prefix": "SYN-",
+          "code_width": 6,
+          "rates": {
+            "duplicate": 0.15,
+            "duplicate_key": 0.25,
+            "name_variant": 0.2,
+            "typo": 0.1,
+            "missing_tax": 0.1,
+            "conflicting_tax": 0.05,
+            "missing_replica": 0.05,
+            "homonym": 0.05
+          }
+        }
+      },
+      {
+        "profile": "homonym_stress",
+        "config": {
+          "seed": 137,
+          "entity_count": 150,
+          "reference_id": {
+            "value": "reference"
+          },
+          "replica_ids": [
+            {
+              "value": "replica"
+            }
+          ],
+          "kind": "vendor",
+          "local_entities_per_replica": 15,
+          "code_prefix": "SYN-",
+          "code_width": 6,
+          "rates": {
+            "duplicate": 0.15,
+            "duplicate_key": 0.25,
+            "name_variant": 0.2,
+            "typo": 0.1,
+            "missing_tax": 0.1,
+            "conflicting_tax": 0.05,
+            "missing_replica": 0.05,
+            "homonym": 1.0
+          }
+        }
+      },
+      {
+        "profile": "unicode_fallback",
+        "config": {
+          "seed": 137,
+          "entity_count": 150,
+          "reference_id": {
+            "value": "reference"
+          },
+          "replica_ids": [
+            {
+              "value": "replica"
+            }
+          ],
+          "kind": "vendor",
+          "local_entities_per_replica": 15,
+          "code_prefix": "SYN-",
+          "code_width": 6,
+          "rates": {
+            "duplicate": 0.15,
+            "duplicate_key": 0.25,
+            "name_variant": 0.2,
+            "typo": 0.1,
+            "missing_tax": 0.1,
+            "conflicting_tax": 0.05,
+            "missing_replica": 0.05,
+            "homonym": 0.05
+          }
+        }
+      }
+    ]
+  },
+  "measurements": [
+    {
+      "profile": "standard",
+      "seed": 137,
+      "entities": 150,
+      "scope": "intra",
+      "left_records": 174,
+      "right_records": null,
+      "baseline_similarity_comparisons": 15051,
+      "optimized_stats": {
+        "possible_pairs": 15051,
+        "exact_seed_pairs": 34,
+        "prefix_candidate_pairs": 7272,
+        "length_rejected": 0,
+        "histogram_rejected": 7264,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 42,
+        "similarity_comparisons": 42
+      },
+      "exhaustive_times_ms": [
+        47.6992,
+        48.0768,
+        48.2777
+      ],
+      "optimized_times_ms": [
+        44.3858,
+        43.253,
+        55.2638
+      ],
+      "exhaustive_peak_bytes": 68541,
+      "optimized_peak_bytes": 403729,
+      "metrics": {
+        "true_positives": 24,
+        "false_positives": 12,
+        "false_negatives": 0,
+        "true_negatives": 15015
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 137,
+      "entities": 150,
+      "scope": "cross",
+      "left_records": 174,
+      "right_records": 179,
+      "baseline_similarity_comparisons": 31146,
+      "optimized_stats": {
+        "possible_pairs": 31146,
+        "exact_seed_pairs": 201,
+        "prefix_candidate_pairs": 14728,
+        "length_rejected": 0,
+        "histogram_rejected": 14701,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 228,
+        "similarity_comparisons": 228
+      },
+      "exhaustive_times_ms": [
+        104.858,
+        102.5835,
+        106.63
+      ],
+      "optimized_times_ms": [
+        87.1703,
+        84.7683,
+        90.158
+      ],
+      "exhaustive_peak_bytes": 196812,
+      "optimized_peak_bytes": 898832,
+      "metrics": {
+        "true_positives": 188,
+        "false_positives": 22,
+        "false_negatives": 0,
+        "true_negatives": 30936
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 509,
+      "entities": 150,
+      "scope": "intra",
+      "left_records": 166,
+      "right_records": null,
+      "baseline_similarity_comparisons": 13695,
+      "optimized_stats": {
+        "possible_pairs": 13695,
+        "exact_seed_pairs": 23,
+        "prefix_candidate_pairs": 6647,
+        "length_rejected": 0,
+        "histogram_rejected": 6637,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 33,
+        "similarity_comparisons": 33
+      },
+      "exhaustive_times_ms": [
+        44.1392,
+        45.8607,
+        47.9261
+      ],
+      "optimized_times_ms": [
+        46.2872,
+        39.7252,
+        39.8859
+      ],
+      "exhaustive_peak_bytes": null,
+      "optimized_peak_bytes": null,
+      "metrics": {
+        "true_positives": 16,
+        "false_positives": 10,
+        "false_negatives": 0,
+        "true_negatives": 13669
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 509,
+      "entities": 150,
+      "scope": "cross",
+      "left_records": 166,
+      "right_records": 171,
+      "baseline_similarity_comparisons": 28386,
+      "optimized_stats": {
+        "possible_pairs": 28386,
+        "exact_seed_pairs": 168,
+        "prefix_candidate_pairs": 13580,
+        "length_rejected": 0,
+        "histogram_rejected": 13539,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 209,
+        "similarity_comparisons": 209
+      },
+      "exhaustive_times_ms": [
+        93.2942,
+        93.9581,
+        93.0667
+      ],
+      "optimized_times_ms": [
+        77.9825,
+        77.7207,
+        78.9178
+      ],
+      "exhaustive_peak_bytes": null,
+      "optimized_peak_bytes": null,
+      "metrics": {
+        "true_positives": 170,
+        "false_positives": 20,
+        "false_negatives": 2,
+        "true_negatives": 28194
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 137,
+      "entities": 500,
+      "scope": "intra",
+      "left_records": 593,
+      "right_records": null,
+      "baseline_similarity_comparisons": 175528,
+      "optimized_stats": {
+        "possible_pairs": 175528,
+        "exact_seed_pairs": 115,
+        "prefix_candidate_pairs": 90038,
+        "length_rejected": 0,
+        "histogram_rejected": 89926,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 227,
+        "similarity_comparisons": 227
+      },
+      "exhaustive_times_ms": [
+        569.0215,
+        549.4946,
+        557.3483
+      ],
+      "optimized_times_ms": [
+        461.6588,
+        480.9715,
+        463.1899
+      ],
+      "exhaustive_peak_bytes": 231063,
+      "optimized_peak_bytes": 1340243,
+      "metrics": {
+        "true_positives": 93,
+        "false_positives": 28,
+        "false_negatives": 0,
+        "true_negatives": 175407
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 137,
+      "entities": 500,
+      "scope": "cross",
+      "left_records": 593,
+      "right_records": 592,
+      "baseline_similarity_comparisons": 351056,
+      "optimized_stats": {
+        "possible_pairs": 351056,
+        "exact_seed_pairs": 626,
+        "prefix_candidate_pairs": 178011,
+        "length_rejected": 0,
+        "histogram_rejected": 177779,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 858,
+        "similarity_comparisons": 858
+      },
+      "exhaustive_times_ms": [
+        1123.2745,
+        1155.737,
+        1129.2785
+      ],
+      "optimized_times_ms": [
+        907.2933,
+        895.403,
+        895.0687
+      ],
+      "exhaustive_peak_bytes": null,
+      "optimized_peak_bytes": null,
+      "metrics": {
+        "true_positives": 630,
+        "false_positives": 44,
+        "false_negatives": 5,
+        "true_negatives": 350377
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 509,
+      "entities": 500,
+      "scope": "intra",
+      "left_records": 573,
+      "right_records": null,
+      "baseline_similarity_comparisons": 163878,
+      "optimized_stats": {
+        "possible_pairs": 163878,
+        "exact_seed_pairs": 109,
+        "prefix_candidate_pairs": 82714,
+        "length_rejected": 0,
+        "histogram_rejected": 82605,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 218,
+        "similarity_comparisons": 218
+      },
+      "exhaustive_times_ms": [
+        526.3737,
+        527.1894,
+        519.7318
+      ],
+      "optimized_times_ms": [
+        424.0215,
+        424.9263,
+        439.3261
+      ],
+      "exhaustive_peak_bytes": null,
+      "optimized_peak_bytes": null,
+      "metrics": {
+        "true_positives": 72,
+        "false_positives": 40,
+        "false_negatives": 1,
+        "true_negatives": 163765
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 509,
+      "entities": 500,
+      "scope": "cross",
+      "left_records": 573,
+      "right_records": 605,
+      "baseline_similarity_comparisons": 346665,
+      "optimized_stats": {
+        "possible_pairs": 346665,
+        "exact_seed_pairs": 649,
+        "prefix_candidate_pairs": 174100,
+        "length_rejected": 0,
+        "histogram_rejected": 173838,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 911,
+        "similarity_comparisons": 911
+      },
+      "exhaustive_times_ms": [
+        1109.7214,
+        1112.4048,
+        1114.0583
+      ],
+      "optimized_times_ms": [
+        884.6878,
+        879.432,
+        899.4621
+      ],
+      "exhaustive_peak_bytes": null,
+      "optimized_peak_bytes": null,
+      "metrics": {
+        "true_positives": 619,
+        "false_positives": 75,
+        "false_negatives": 7,
+        "true_negatives": 345964
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 137,
+      "entities": 1000,
+      "scope": "intra",
+      "left_records": 1138,
+      "right_records": null,
+      "baseline_similarity_comparisons": 646953,
+      "optimized_stats": {
+        "possible_pairs": 646953,
+        "exact_seed_pairs": 205,
+        "prefix_candidate_pairs": 331938,
+        "length_rejected": 0,
+        "histogram_rejected": 331517,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 626,
+        "similarity_comparisons": 626
+      },
+      "exhaustive_times_ms": [
+        2039.7478,
+        2025.9668,
+        2028.7797
+      ],
+      "optimized_times_ms": [
+        1660.8756,
+        1669.1188,
+        1657.2714
+      ],
+      "exhaustive_peak_bytes": null,
+      "optimized_peak_bytes": null,
+      "metrics": {
+        "true_positives": 138,
+        "false_positives": 71,
+        "false_negatives": 0,
+        "true_negatives": 646744
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 137,
+      "entities": 1000,
+      "scope": "cross",
+      "left_records": 1138,
+      "right_records": 1203,
+      "baseline_similarity_comparisons": 1369014,
+      "optimized_stats": {
+        "possible_pairs": 1369014,
+        "exact_seed_pairs": 1278,
+        "prefix_candidate_pairs": 695371,
+        "length_rejected": 0,
+        "histogram_rejected": 694582,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 2067,
+        "similarity_comparisons": 2067
+      },
+      "exhaustive_times_ms": [
+        4346.2362,
+        4350.7719,
+        4341.2712
+      ],
+      "optimized_times_ms": [
+        3334.8725,
+        3348.8019,
+        3333.7263
+      ],
+      "exhaustive_peak_bytes": null,
+      "optimized_peak_bytes": null,
+      "metrics": {
+        "true_positives": 1232,
+        "false_positives": 122,
+        "false_negatives": 8,
+        "true_negatives": 1367652
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 509,
+      "entities": 1000,
+      "scope": "intra",
+      "left_records": 1146,
+      "right_records": null,
+      "baseline_similarity_comparisons": 656085,
+      "optimized_stats": {
+        "possible_pairs": 656085,
+        "exact_seed_pairs": 196,
+        "prefix_candidate_pairs": 333194,
+        "length_rejected": 0,
+        "histogram_rejected": 332773,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 617,
+        "similarity_comparisons": 617
+      },
+      "exhaustive_times_ms": [
+        2059.6739,
+        2065.7207,
+        2061.736
+      ],
+      "optimized_times_ms": [
+        1662.0969,
+        1656.6738,
+        1667.3259
+      ],
+      "exhaustive_peak_bytes": null,
+      "optimized_peak_bytes": null,
+      "metrics": {
+        "true_positives": 146,
+        "false_positives": 55,
+        "false_negatives": 0,
+        "true_negatives": 655884
+      }
+    },
+    {
+      "profile": "standard",
+      "seed": 509,
+      "entities": 1000,
+      "scope": "cross",
+      "left_records": 1146,
+      "right_records": 1201,
+      "baseline_similarity_comparisons": 1376346,
+      "optimized_stats": {
+        "possible_pairs": 1376346,
+        "exact_seed_pairs": 1258,
+        "prefix_candidate_pairs": 686496,
+        "length_rejected": 0,
+        "histogram_rejected": 685686,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 2068,
+        "similarity_comparisons": 2068
+      },
+      "exhaustive_times_ms": [
+        4361.0429,
+        4371.5384,
+        4391.2007
+      ],
+      "optimized_times_ms": [
+        3314.1068,
+        3346.9339,
+        3334.2425
+      ],
+      "exhaustive_peak_bytes": null,
+      "optimized_peak_bytes": null,
+      "metrics": {
+        "true_positives": 1224,
+        "false_positives": 106,
+        "false_negatives": 12,
+        "true_negatives": 1375004
+      }
+    },
+    {
+      "profile": "homonym_stress",
+      "seed": 137,
+      "entities": 150,
+      "scope": "intra",
+      "left_records": 174,
+      "right_records": null,
+      "baseline_similarity_comparisons": 15051,
+      "optimized_stats": {
+        "possible_pairs": 15051,
+        "exact_seed_pairs": 14370,
+        "prefix_candidate_pairs": 511,
+        "length_rejected": 0,
+        "histogram_rejected": 0,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 14881,
+        "similarity_comparisons": 14881
+      },
+      "exhaustive_times_ms": [
+        138.5732,
+        130.8085,
+        137.6266
+      ],
+      "optimized_times_ms": [
+        313.6119,
+        314.7295,
+        321.6943
+      ],
+      "exhaustive_peak_bytes": 7551461,
+      "optimized_peak_bytes": 10081657,
+      "metrics": {
+        "true_positives": 23,
+        "false_positives": 14855,
+        "false_negatives": 1,
+        "true_negatives": 172
+      }
+    },
+    {
+      "profile": "homonym_stress",
+      "seed": 137,
+      "entities": 150,
+      "scope": "cross",
+      "left_records": 174,
+      "right_records": 179,
+      "baseline_similarity_comparisons": 31146,
+      "optimized_stats": {
+        "possible_pairs": 31146,
+        "exact_seed_pairs": 24239,
+        "prefix_candidate_pairs": 5719,
+        "length_rejected": 0,
+        "histogram_rejected": 0,
+        "fallback_pairs": 0,
+        "evaluated_pairs": 29958,
+        "similarity_comparisons": 29958
+      },
+      "exhaustive_times_ms": [
+        251.6223,
+        256.5479,
+        267.7403
+      ],
+      "optimized_times_ms": [
+        505.7567,
+        495.7492,
+        501.9149
+      ],
+      "exhaustive_peak_bytes": 14254988,
+      "optimized_peak_bytes": 18879776,
+      "metrics": {
+        "true_positives": 186,
+        "false_positives": 27874,
+        "false_negatives": 2,
+        "true_negatives": 3084
+      }
+    },
+    {
+      "profile": "unicode_fallback",
+      "seed": 137,
+      "entities": 150,
+      "scope": "intra",
+      "left_records": 174,
+      "right_records": null,
+      "baseline_similarity_comparisons": 15051,
+      "optimized_stats": {
+        "possible_pairs": 15051,
+        "exact_seed_pairs": 34,
+        "prefix_candidate_pairs": 0,
+        "length_rejected": 0,
+        "histogram_rejected": 0,
+        "fallback_pairs": 15017,
+        "evaluated_pairs": 15051,
+        "similarity_comparisons": 15051
+      },
+      "exhaustive_times_ms": [
+        58.7591,
+        58.7436,
+        58.5137
+      ],
+      "optimized_times_ms": [
+        73.974,
+        73.148,
+        74.3681
+      ],
+      "exhaustive_peak_bytes": 75169,
+      "optimized_peak_bytes": 139329,
+      "metrics": {
+        "true_positives": 24,
+        "false_positives": 12,
+        "false_negatives": 0,
+        "true_negatives": 15015
+      }
+    },
+    {
+      "profile": "unicode_fallback",
+      "seed": 137,
+      "entities": 150,
+      "scope": "cross",
+      "left_records": 174,
+      "right_records": 179,
+      "baseline_similarity_comparisons": 31146,
+      "optimized_stats": {
+        "possible_pairs": 31146,
+        "exact_seed_pairs": 201,
+        "prefix_candidate_pairs": 0,
+        "length_rejected": 0,
+        "histogram_rejected": 0,
+        "fallback_pairs": 30945,
+        "evaluated_pairs": 31146,
+        "similarity_comparisons": 31146
+      },
+      "exhaustive_times_ms": [
+        122.7419,
+        123.9142,
+        131.708
+      ],
+      "optimized_times_ms": [
+        154.2592,
+        154.0709,
+        152.7154
+      ],
+      "exhaustive_peak_bytes": 210850,
+      "optimized_peak_bytes": 343862,
+      "metrics": {
+        "true_positives": 188,
+        "false_positives": 23,
+        "false_negatives": 0,
+        "true_negatives": 30935
+      }
+    }
+  ]
+}
