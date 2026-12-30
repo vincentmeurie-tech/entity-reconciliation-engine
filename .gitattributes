@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.xlsx binary
 *.zip binary
+
+# Preserve experimental evidence bytes.
+benchmarks/results/*.json -text !eol
