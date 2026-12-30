@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=69"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "entity-reconciliation-engine"
 version = "0.1.0.dev0"
 description = "An offline engine for entity reconciliation and replication auditing."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13,<3.14"
 dependencies = ["rapidfuzz==3.14.7", "openpyxl>=3.1,<4"]
 

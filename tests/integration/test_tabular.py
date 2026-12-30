@@ -196,3 +196,72 @@ def test_invalid_report_version(tmp_path: Path) -> None:
         export_report(source, output)
 
     assert not output.exists()
+
+
+def test_rejects_duplicate_json_keys(tmp_path: Path) -> None:
+    source = matching_report(tmp_path)
+    original = source.read_text(encoding="utf-8")
+
+    modified = original.replace(
+        '"schema_version": 1',
+        '"schema_version": 999, "schema_version": 1',
+        1,
+    )
+
+    assert modified != original
+
+    source.write_text(modified, encoding="utf-8")
+    output = tmp_path / "review.csv"
+
+    with pytest.raises(ValueError):
+        export_report(source, output)
+
+    assert not output.exists()
+
+
+@pytest.mark.parametrize(
+    "constant",
+    ["NaN", "Infinity", "-Infinity", "1e309"],
+)
+def test_rejects_nonfinite_json_numbers(
+    tmp_path: Path,
+    constant: str,
+) -> None:
+    source = matching_report(tmp_path)
+
+    document = json.loads(source.read_text(encoding="utf-8"))
+
+    document["matches"][0]["evidence"]["name_similarity"] = float("nan")
+
+    content = json.dumps(document).replace("NaN", constant)
+
+    source.write_text(content, encoding="utf-8")
+
+    output = tmp_path / "review.csv"
+
+    with pytest.raises(ValueError):
+        export_report(source, output)
+
+    assert not output.exists()
+
+
+def test_rejects_invalid_excel_text_before_creation(
+    tmp_path: Path,
+) -> None:
+    source = matching_report(tmp_path)
+
+    document = json.loads(source.read_text(encoding="utf-8"))
+
+    document["source"]["records"][0]["name"] = "Invalid\ufffftext"
+
+    source.write_text(
+        json.dumps(document),
+        encoding="utf-8",
+    )
+
+    output = tmp_path / "review.xlsx"
+
+    with pytest.raises(ValueError):
+        export_report(source, output)
+
+    assert not output.exists()

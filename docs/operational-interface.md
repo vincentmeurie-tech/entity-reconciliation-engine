@@ -136,3 +136,19 @@ Input exports and generated reports may contain confidential business
 data. They must be kept in an authorized local directory, subject to
 the organization's data-handling requirements. Real exports and reports
 must not be committed to this repository.
+
+
+## Report validation and trust boundary
+
+The tabular exporter rejects duplicate JSON object keys, non-standard
+numeric constants and floating-point values outside the finite range.
+
+It validates the supported report schema version and the structures
+required for its review projections. It does not authenticate report
+provenance or establish that a manually edited report corresponds to
+a genuine engine execution.
+
+Spreadsheet processing is intended for trusted local inputs. The
+application does not enforce general document decompression or memory
+budgets and is not designed to safely process arbitrary untrusted
+workbooks as a network service.

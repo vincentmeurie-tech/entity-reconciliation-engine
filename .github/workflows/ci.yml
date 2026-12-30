@@ -42,7 +42,7 @@ jobs:
         run: python -m ruff format --check .
 
       - name: Static type checking
-        run: python -m mypy src
+        run: python -m mypy src benchmarks
 
       - name: Run tests
         run: python -m pytest -q

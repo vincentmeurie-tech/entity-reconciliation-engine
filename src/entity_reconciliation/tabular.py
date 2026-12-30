@@ -3,10 +3,11 @@
 import argparse
 import csv
 import json
+import math
 import sys
 from dataclasses import dataclass
 from pathlib import Path
-from typing import cast
+from typing import NoReturn, cast
 
 from openpyxl import Workbook
 
@@ -20,6 +21,33 @@ class ReviewTable:
     name: str
     columns: tuple[str, ...]
     rows: tuple[Row, ...]
+
+
+def _unique_json_object(
+    pairs: list[tuple[str, object]],
+) -> JsonObject:
+    result: JsonObject = {}
+
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON object key.")
+
+        result[key] = value
+
+    return result
+
+
+def _finite_json_float(value: str) -> float:
+    result = float(value)
+
+    if not math.isfinite(result):
+        raise ValueError("Non-finite JSON number.")
+
+    return result
+
+
+def _reject_json_constant(value: str) -> NoReturn:
+    raise ValueError("Non-standard JSON numeric constant.")
 
 
 def _object(value: object) -> JsonObject:
@@ -471,6 +499,9 @@ def _write_csv(path: Path, table: ReviewTable) -> None:
 
 
 def _validate_excel_text(value: str) -> None:
+    if any(ord(character) in (0xFFFE, 0xFFFF) for character in value):
+        raise ValueError("Text contains an invalid XML character.")
+
     if len(value.encode("utf-16-le")) // 2 > 32767:
         raise ValueError("Excel cell text limit exceeded.")
 
@@ -530,7 +561,14 @@ def export_report(report_path: Path, output_path: Path) -> None:
         raise FileExistsError(output_path)
 
     with report_path.open(encoding="utf-8") as stream:
-        report = _object(json.load(stream))
+        report = _object(
+            json.load(
+                stream,
+                object_pairs_hook=_unique_json_object,
+                parse_float=_finite_json_float,
+                parse_constant=_reject_json_constant,
+            )
+        )
 
     try:
         tables = _tables(report)
