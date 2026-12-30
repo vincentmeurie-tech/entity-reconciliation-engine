@@ -10,6 +10,9 @@ readme = "README.md"
 requires-python = ">=3.13,<3.14"
 dependencies = ["rapidfuzz==3.14.7", "openpyxl>=3.1,<4"]
 
+[project.scripts]
+entity-reconcile = "entity_reconciliation.cli:main"
+
 [project.optional-dependencies]
 dev = [
     "types-openpyxl>=3.1,<4",
