@@ -12,6 +12,7 @@ dependencies = ["rapidfuzz==3.14.7", "openpyxl>=3.1,<4"]
 
 [project.scripts]
 entity-reconcile = "entity_reconciliation.cli:main"
+entity-reconcile-export = "entity_reconciliation.tabular:main"
 
 [project.optional-dependencies]
 dev = [
