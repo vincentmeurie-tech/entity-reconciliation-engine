@@ -57,6 +57,15 @@ def exact_candidate_pairs(
     active_policy = policy if policy is not None else MatchingPolicy()
     source, target = prepare_scope(left, right, active_policy)
 
+    return exact_pairs_from_prepared(source, target, active_policy)
+
+
+def exact_pairs_from_prepared(
+    source: tuple[PreparedRecord, ...],
+    target: tuple[PreparedRecord, ...] | None,
+    active_policy: MatchingPolicy,
+) -> tuple[RecordPair, ...]:
+    """Reuse exact indexing over an already validated and normalized scope."""
     search = source if target is None else target
 
     index: dict[tuple[str, ...], list[PreparedRecord]] = defaultdict(list)
