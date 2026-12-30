@@ -8,7 +8,7 @@ version = "0.1.0.dev0"
 description = "An offline engine for entity reconciliation and replication auditing."
 readme = "README.md"
 requires-python = ">=3.13,<3.14"
-dependencies = []
+dependencies = ["rapidfuzz>=3,<4"]
 
 [project.optional-dependencies]
 dev = [
